@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pear Media - Text & Image Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Pear Media Prototype</h1>
+      <p class="subtitle">Text enhancement and image generation workflows</p>
+
+      <section class="card">
+        <h2>Text Input Workflow</h2>
+        <label for="textPrompt">Enter your raw prompt</label>
+        <textarea id="textPrompt" rows="5" placeholder="Example: A luxury perfume ad on a rainy street at night"></textarea>
+
+        <button id="enhanceBtn">1) Analyze + Enhance Prompt</button>
+
+        <div id="textResult" class="hidden">
+          <p><strong>Tone:</strong> <span id="tone"></span></p>
+          <p><strong>Intent:</strong> <span id="intent"></span></p>
+          <label for="enhancedPrompt"><strong>Enhanced Prompt (editable)</strong></label>
+          <textarea id="enhancedPrompt" rows="6"></textarea>
+          <button id="approveGenerateBtn">2) Approve + Generate Image</button>
+        </div>
+
+        <div id="generatedImageWrap" class="image-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Image Input Workflow</h2>
+        <label for="imageInput">Upload image</label>
+        <input id="imageInput" type="file" accept="image/*" />
+        <label for="themeHint">Variation theme hint (optional)</label>
+        <input id="themeHint" type="text" placeholder="Example: cyberpunk style" />
+
+        <div class="actions">
+          <button id="analyzeImageBtn">1) Analyze Image</button>
+          <button id="variationBtn">2) Generate Variations</button>
+        </div>
+
+        <pre id="imageAnalysis"></pre>
+        <div id="variationWrap" class="image-grid"></div>
+      </section>
+
+      <p id="status"></p>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
